@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Likes Scraper</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+
+    .container {
+      padding: 24px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-top: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-dot.idle {
+      background: #6b7280;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #startBtn {
+      background: #10b981;
+      color: white;
+    }
+
+    #startBtn:hover {
+      background: #059669;
+    }
+
+    #stopBtn {
+      background: #ef4444;
+      color: white;
+      display: none;
+    }
+
+    #stopBtn:hover {
+      background: #dc2626;
+    }
+
+    #downloadBtn {
+      background: rgba(255, 255, 255, 0.9);
+      color: #667eea;
+    }
+
+    #downloadBtn:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+
+    #downloadBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #clearBtn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    #clearBtn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .instruction {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .instruction strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>FB Likes Scraper</h1>
+      <p>Owned by Mohammad Adi</p>
+    </div>
+
+    <div class="stats-card">
+      <div class="stat-label">Profiles Scraped</div>
+      <div class="stat-value" id="count">0</div>
+      <div class="status">
+        <span class="status-dot idle" id="statusDot"></span>
+        <span id="statusText">Idle</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" data-testid="start-scraping-btn">Start Scraping</button>
+      <button id="stopBtn" data-testid="stop-scraping-btn">Stop Scraping</button>
+      <button id="downloadBtn" data-testid="download-csv-btn" disabled>Download CSV</button>
+      <button id="clearBtn" data-testid="clear-data-btn">Clear Data</button>
+    </div>
+
+    <div class="instruction">
+      <strong>📌 How to use:</strong>
+      1. Open a Facebook post<br>
+      2. Click on the likes count<br>
+      3. Click "Start Scraping"<br>
+      4. Scroll through the likes list<br>
+      5. Click "Stop" when done<br>
+      6. Download your CSV file
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
